@@ -48,6 +48,20 @@ claude plugin marketplace add ./figurelabs-plugins    # Claude Code
 
 Then install the plugin as above. Use either the GitHub source or the local one, so you know which copy is installed.
 
+## Staging / QA packaging (single source of truth)
+
+Keep tracked manifests in `plugins/figurelabs/` pointing to production (`https://mcp.figurelabs.ai/mcp`). To build an installable staging bundle pointing to `https://mcp-staging.figurelabs.ai/mcp` with the exact same skills:
+
+```sh
+# Direct staging MCP zip + local Codex/Claude marketplace
+python3 scripts/package.py --env staging --marketplace
+
+# Optional: include an OpenAI Apps SDK app ID (.app.json) to test card hosts in Codex Desktop
+python3 scripts/package.py --env staging --app-id <asdk_app_id>
+```
+
+Upload `dist/figurelabs-staging.zip` (or `dist/figurelabs-staging-app.zip`) in Codex Desktop via **Plugins → Add → Upload plugin archive**, or add `./dist/figurelabs-staging-marketplace` as a local marketplace.
+
 ## Update
 
 ```sh
@@ -83,8 +97,9 @@ A figure usually takes one to a few minutes, a layer split two to five. In Codex
 | `figurelabs-generation` | Choose illustration, plot or flowchart; write a detailed prompt from the conversation; set style, ratio and chart type; tell the user about credits |
 | `figurelabs-edit` | Change an existing figure as a new version, optionally with reference images |
 | `figurelabs-layers` | Split a figure or image into layers (transparent PNGs with positions) and its text |
+| `figurelabs-video` | Quote, generate, edit, extend and inspect scientific videos |
 | `figurelabs-file-import` | Bring in data files and reference images the user provides |
-| `figurelabs-delivery` | Wait for the job, present the result, handle errors |
+| `figurelabs-delivery` | Wait for the job, present the result, open the built-in browser when available, handle errors |
 
 ## Tools
 
@@ -97,7 +112,8 @@ The MCP server provides these tools; the skills tell the assistant when to use e
 | `figurelabs_create_flowchart` | Process diagram with steps, branches and loops | yes |
 | `figurelabs_edit_figure` | Change a figure in plain language; saved as a new version | yes |
 | `figurelabs_split_layers` | Split an illustration or an image into layers and recognized text | yes, per layer |
-| `figurelabs_get_job` | Status and result of a create, edit or split job | no |
+| `figurelabs_video` | Quote, generate, edit, extend, clarify or view a scientific video | quote: no; submit/retry: yes |
+| `figurelabs_get_job` | Status and result of a create, edit, split or video job | no |
 | `figurelabs_show_figure` | Show an existing figure again | no |
 | `figurelabs_get_credits` | Credit balance, plan, and whether the connection works in your team or personal space | no |
 | `figurelabs_open_project` | Create an empty project or reopen one | no |

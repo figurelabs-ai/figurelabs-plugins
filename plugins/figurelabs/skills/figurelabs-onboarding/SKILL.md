@@ -24,8 +24,9 @@ Give a short introduction once per conversation, in the user's language, then wa
 > - **Flowcharts:** experimental procedures, study designs and pipelines.
 > - **Edits:** change colors, labels, layout or content in plain language; each edit is a new version and earlier versions are kept.
 > - **Layers:** split a figure or your own image into a background and its elements as transparent PNGs, plus the text in it.
+> - **Videos:** generate, edit or extend scientific animations from descriptions, figures or existing videos (always quoted before submission).
 >
-> Creating, editing or splitting a figure uses credits from your FigureLabs plan; viewing existing figures does not.
+> Creating, editing, splitting or generating videos uses credits from your FigureLabs plan; viewing existing results and quoting videos do not.
 >
 > Try: "Turn this abstract into a graphical abstract", "Plot this CSV as a bar chart with error bars", or "Draw a flowchart of these Methods".
 

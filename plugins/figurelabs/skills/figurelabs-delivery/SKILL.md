@@ -1,39 +1,39 @@
 ---
 name: figurelabs-delivery
-description: Wait for a FigureLabs create, edit or layer split job and present the result. Use after any FigureLabs create, edit or split call, when the user asks how a figure is coming along, or when they want to see an earlier figure again.
+description: Wait for a FigureLabs create, edit, layer split or video job and present the result. Use after any FigureLabs create, edit, split or video call, when the user asks how a figure or video is coming along, or when they want to see an earlier result again.
 ---
 
 # Wait for and present the result
 
-Create, edit and split calls start a job; a figure usually takes one to a few minutes, a layer split two to five ([figurelabs-layers](../figurelabs-layers/SKILL.md)). Keep `job_id`, `source_id`, `version_id`, `workspace_id` and `project_url` from every result, and keep earlier values if a later result omits them.
+Create, edit, split and video calls start a job; a figure usually takes one to a few minutes, a layer split or video two to five ([figurelabs-layers](../figurelabs-layers/SKILL.md), [figurelabs-video](../figurelabs-video/SKILL.md)). Keep `job_id`, `source_id`, `version_id`, `workspace_id` and `project_url` from every result, and keep earlier values if a later result omits them.
 
-## Hosts that show FigureLabs cards
+## Hosts with cards and no built-in browser (ChatGPT, Claude apps)
 
-ChatGPT and the Claude apps (web, desktop) render a FigureLabs card under the tool call. The call returns a `job_id` at once; the card follows the job itself and shows the finished figure, a link to the project and, after an edit, the earlier version.
+ChatGPT and the Claude apps (web, desktop) render a FigureLabs card under the tool call and do not provide an agent-controlled in-app browser. The call returns a `job_id` at once; the card follows the job itself and shows the finished figure or video, a link to the project and earlier versions.
 
-- Do not call `figurelabs_get_job` in a loop and do not wait in the conversation. Tell the user the figure is being generated in the card and finish your turn.
+- Do not call `figurelabs_get_job` in a loop and do not wait in the conversation. Tell the user the job is running in the card (for video cards, keep replies to theme and creative description) and finish your turn.
 - Call `figurelabs_get_job` once only when the user asks about the result or the card shows an error or does not appear.
 - Do not draw the figure yourself (no Mermaid, ASCII art or generated image) while the card is working.
 
-## Hosts without cards
+## Hosts with a built-in browser (Codex Desktop) or without cards (Claude Code, Codex CLI)
 
-Terminal and coding agents (Claude Code, Codex and similar) have no card.
+On Codex Desktop (whether or not a FigureLabs card renders) and on cardless terminal/coding agents:
 
-- The create, edit or split call waits up to about 25 seconds and may already return the finished figure. If it returns `status: running` or `queued`, call `figurelabs_get_job` with the same `job_id` after `retry_after_seconds`. `figurelabs_get_job` also waits up to about 25 seconds before it answers, so a figure takes a few calls; keep using the `retry_after_seconds` of each result and do not poll faster.
-- While waiting, tell the user it is still generating; do not start other FigureLabs jobs for the same request.
+- If a newly started create, edit, split or submitted video job returns `status: running` or `queued`, call `figurelabs_get_job` with the same `job_id` after `retry_after_seconds` until it succeeds, fails, or (for video) asks a clarification question. Keep using the `retry_after_seconds` of each result and do not poll faster.
+- While waiting, do not start another FigureLabs job for the same request.
 - After about 10 minutes still running, stop polling, give the project link and say the job is still in progress. A long wait is not a failure and is no reason to generate again.
 
-### Open the project where the host has a browser
+### Open the project where the host has a dedicated built-in browser
 
-Without a card, the project page is where the user sees the full result: the full-size figure, its earlier versions and layers, and the tools to keep editing.
+When the host gives you a dedicated built-in browser the user can see (for example the Codex Desktop in-app browser), the project page is where the user inspects and edits the full result on the canvas.
 
-- If the host gives you a browser the user can see (for example the Codex in-app browser), open the project there once the figure or split has finished. Do it by default, without being asked.
-- Open `handoff_url` when the result has one: it signs that browser in as the user and lands on the project. Without it, open `project_url`.
-- `handoff_url` is a one-time sign-in link. Use it only to open the browser. Never put it in a reply, a file, a note or another tool call; the link you give the user is always `project_url`.
-- Open each project once. If its page is already open, leave it as it is: do not reload it, since that can discard what the user is doing on the canvas. After an edit, say that the new version is in the project.
+- For a **new** job started in this request, open the project **once** in that dedicated built-in browser once the figure, split or video has succeeded. Do it by default, without being asked. Skip historical reads (`figurelabs_show_figure`, `figurelabs_video` `show`) and repeat polls.
+- Open `handoff_url` when the result has one: it signs that built-in browser in as the user and lands directly on the project (and video task when applicable). Without it, open `project_url`.
+- `handoff_url` is a private one-time sign-in link. Use it only with the dedicated built-in browser tool. Never put it in a reply, a file, a note, a shell command, an external browser or another tool call; the link you give the user is always `project_url`.
+- Open each project once. If its page is already open, leave it as it is unless refreshing is safe for unsaved edits. After an edit, say that the new version is in the project.
 - Still present the result in the conversation as described under Present; the browser adds to the reply, it does not replace it.
 - If the page still asks the user to sign in, let them; never fill in or ask for credentials.
-- With no such browser (a plain terminal), give `project_url` and do nothing else: leave `handoff_url` unused, and do not start a system browser or any other program to show the figure.
+- If the dedicated built-in browser tool is unavailable, fails, or its target is uncertain (such as in a plain terminal), give `project_url` and do nothing else: leave `handoff_url` unused, and **never** launch an external system browser, open an external tab, use a generic link opener, or run shell commands (`open`, `xdg-open`, etc.) to show the project.
 - Opening the page is all you do there: do not click, type or otherwise operate the canvas.
 
 ## Present
