@@ -1,6 +1,6 @@
 # FigureLabs plugin
 
-The official FigureLabs plugin for OpenAI Codex and Claude Code. It lets an AI assistant design scientific figures and diagrams in [FigureLabs](https://www.figurelabs.ai): mechanism illustrations, graphical abstracts, data plots from your own files, and flowcharts. Every figure stays editable in a FigureLabs project, can be changed in plain language as a new version, and can be split into layers.
+The official FigureLabs plugin for OpenAI Codex and Claude Code. It lets an AI assistant design scientific figures and diagrams in [FigureLabs](https://www.figurelabs.ai): mechanism illustrations, graphical abstracts, data plots from your own files, flowcharts and scientific video animations. Every figure stays editable in a FigureLabs project, can be changed in plain language as a new version, and can be split into layers.
 
 The plugin connects to the FigureLabs MCP server at `https://mcp.figurelabs.ai/mcp`. You need a FigureLabs account.
 
@@ -8,11 +8,11 @@ AI agents installing the plugin on a user's behalf: follow [AGENTS.md](AGENTS.md
 
 ## What the plugin contains, runs, sends and fetches
 
-- **Contents:** six skills (Markdown instructions for the assistant), one MCP server entry, and icons. There are no scripts, hooks, binaries or local servers; installing the plugin runs nothing on your machine.
+- **Contents:** seven skills (Markdown instructions for the assistant), one MCP server entry, and icons. There are no scripts, hooks, binaries or local servers; installing the plugin runs nothing on your machine.
 - **Connection:** the assistant connects to the remote FigureLabs MCP server listed in `plugins/figurelabs/.mcp.json`. You sign in with your FigureLabs account through OAuth in your browser; the plugin never asks for or stores passwords or API keys.
-- **What is sent to FigureLabs:** the figure descriptions the assistant writes from your conversation, edit instructions, and only the files you explicitly ask it to use (for example a CSV for a plot, or a sketch or reference image). A local file is uploaded only when you ask for it.
-- **What is fetched:** job status, figure previews, layers of a split, your credit balance and links to your FigureLabs projects.
-- **Credits:** creating, editing or splitting a figure uses credits from your FigureLabs plan. Viewing figures, checking a job, checking your balance, opening a project and importing files do not.
+- **What is sent to FigureLabs:** the figure and video descriptions the assistant writes from your conversation, edit instructions, and only the files you explicitly ask it to use (for example a CSV for a plot, a sketch, or reference images for a video). A local file is uploaded only when you ask for it.
+- **What is fetched:** job status, figure previews, video quotes and playback links, layers of a split, your credit balance and links to your FigureLabs projects.
+- **Credits:** creating, editing or splitting a figure, and generating, editing or extending a video, uses credits from your FigureLabs plan. Every video is quoted first and submitted only after you confirm. Viewing figures or videos, video quotes, checking a job, checking your balance, opening a project and importing files do not.
 
 See the FigureLabs [privacy policy](https://www.figurelabs.ai/privacy) and [terms](https://www.figurelabs.ai/terms).
 
@@ -58,6 +58,21 @@ python3 scripts/package.py --env staging
 
 This outputs `dist/figurelabs-staging-marketplace/` and `dist/figurelabs-staging-marketplace.zip` (no personal `.app.json` IDs hardcoded). Unpack the zip to a local folder and add that folder in Codex Desktop via **Plugins → Add → + Add plugin marketplace** (or `codex plugin marketplace add <folder>`), then install **FigureLabs (Staging)** and complete OAuth sign-in.
 
+`dist/figurelabs-staging.zip` is the single-plugin package for hosts that only accept an uploaded plugin (for example ChatGPT on the web). An uploaded package loads the skills only; connect `https://mcp-staging.figurelabs.ai/mcp` as your own app or connector there to get the tools.
+
+## Releasing a new version
+
+1. Bump `version` in both `plugins/figurelabs/.codex-plugin/plugin.json` and `plugins/figurelabs/.claude-plugin/plugin.json`, and update `extensions.com.openai.publication.release_notes` and the review test cases when tools or skills change. Hosts cache the plugin per version, so an unchanged version may not reach existing installs.
+2. Make sure the MCP server changes the new skills rely on are live on `https://mcp.figurelabs.ai/mcp` first.
+3. **GitHub marketplace (Codex and Claude Code):** merge to `main` and push it to `github.com/figurelabs-ai/figurelabs-plugins`. Nothing needs to be packaged; users run the update commands below.
+4. **OpenAI plugin directory:** build the production package and submit it as a new version for review:
+
+   ```sh
+   python3 scripts/package.py --env production
+   ```
+
+   This outputs `dist/figurelabs-production/` and `dist/figurelabs-production.zip`. Add `--marketplace` to also build a local production marketplace folder. `dist/` is not tracked; rebuild it for every release.
+
 ## Update
 
 ```sh
@@ -81,9 +96,10 @@ Then start a new conversation; running sessions keep the copy they loaded.
 - "Turn this hand sketch into a clean schematic." (with the sketch attached or as a local file)
 - "Make the arrows red and rename the second panel to 'Treatment'." (after a figure is made)
 - "Split this figure into layers so I can move the elements around in my slides." (after a figure is made, or with an image)
+- "Make a short video animation of this pathway figure." (after a figure is made, or with images)
 - "How many FigureLabs credits do I have left?"
 
-A figure usually takes one to a few minutes, a layer split two to five. In Codex and Claude Code the assistant waits for the result and gives you the link to the FigureLabs project.
+A figure usually takes one to a few minutes, a layer split two to five, a video a few minutes depending on length and resolution. In Codex and Claude Code the assistant waits for the result and gives you the link to the FigureLabs project.
 
 ## Skills
 

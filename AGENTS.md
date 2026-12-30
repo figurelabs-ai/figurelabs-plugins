@@ -13,7 +13,7 @@ This page tells an AI agent how to install the FigureLabs plugin in Codex or Cla
 | MCP server | name `figurelabs`, remote (streamable HTTP), `https://mcp.figurelabs.ai/mcp`, configured in `plugins/figurelabs/.mcp.json` |
 | Authorization | OAuth in the user's browser with their FigureLabs account; scope `figurelabs.mcp` |
 
-The plugin contains six skills and the MCP server entry. It runs no local code and does not install a server. Do not hard-code a version: read it from the manifest on the selected ref. Use only the MCP address above; do not substitute another FigureLabs address.
+The plugin contains seven skills and the MCP server entry. It runs no local code and does not install a server. Do not hard-code a version: read it from the manifest on the selected ref. Use only the MCP address above; do not substitute another FigureLabs address.
 
 ## 1. Find out what the host can do
 

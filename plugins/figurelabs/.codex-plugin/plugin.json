@@ -1,7 +1,7 @@
 {
   "name": "figurelabs",
-  "version": "0.5.2",
-  "description": "Design scientific figures and diagrams in FigureLabs: mechanism illustrations, graphical abstracts, data plots from your own files, and flowcharts, editable in a FigureLabs project and splittable into layers.",
+  "version": "0.6.0",
+  "description": "Design scientific figures, diagrams and videos in FigureLabs: mechanism illustrations, graphical abstracts, data plots from your own files, flowcharts and scientific video animations, editable in a FigureLabs project and splittable into layers.",
   "author": {
     "name": "FigureLabs",
     "email": "support@figurelabs.ai",
@@ -16,6 +16,7 @@
     "graphical abstract",
     "data plots",
     "flowcharts",
+    "scientific videos",
     "layers",
     "research"
   ],
@@ -24,7 +25,7 @@
   "interface": {
     "displayName": "FigureLabs",
     "shortDescription": "Scientific figures & diagrams",
-    "longDescription": "FigureLabs is a design tool for scientific figures and diagrams. Describe a mechanism, paste a paper abstract or Methods section, or share your own data, and FigureLabs drafts an editable figure in a FigureLabs project: mechanism and pathway illustrations, graphical abstracts, labeled schematics, charts built from your CSV or Excel data, and flowcharts of experimental procedures. Ask for changes in plain language (colors, labels, layout, added or removed elements) and each edit is saved as a new version, so earlier versions stay available. Split a figure or your own image into layers, a background and each element as a transparent PNG with its position plus the recognized text, to rearrange parts in slides or other tools. Open the project in FigureLabs to keep refining text, layout and export settings on the canvas.\n\nIntended for researchers, students and science communicators preparing papers, posters, slides and grant applications.\n\nLimitations: data plots use only the data you provide; FigureLabs does not invent measurements or statistics, and it does not create photographs of people or imitations of experimental images such as gels, blots or micrographs. A FigureLabs account is required; generating, editing and splitting figures uses that account's credits. Generation usually takes one to a few minutes; a layer split two to five.",
+    "longDescription": "FigureLabs is a design tool for scientific figures and diagrams. Describe a mechanism, paste a paper abstract or Methods section, or share your own data, and FigureLabs drafts an editable figure in a FigureLabs project: mechanism and pathway illustrations, graphical abstracts, labeled schematics, charts built from your CSV or Excel data, and flowcharts of experimental procedures. Ask for changes in plain language (colors, labels, layout, added or removed elements) and each edit is saved as a new version, so earlier versions stay available. Split a figure or your own image into layers, a background and each element as a transparent PNG with its position plus the recognized text, to rearrange parts in slides or other tools. Turn a description, a figure or your own images into a short scientific video animation, or edit and extend an existing FigureLabs video; every video is quoted in credits first and generated only after you confirm. Open the project in FigureLabs to keep refining text, layout and export settings on the canvas.\n\nIntended for researchers, students and science communicators preparing papers, posters, slides and grant applications.\n\nLimitations: data plots use only the data you provide; FigureLabs does not invent measurements or statistics, and it does not create photographs of people or imitations of experimental images such as gels, blots or micrographs. A FigureLabs account is required; generating, editing and splitting figures and generating, editing or extending videos uses that account's credits (video quotes are free). Generation usually takes one to a few minutes; a layer split two to five; a video a few minutes depending on length and resolution.",
     "developerName": "FigureLabs",
     "category": "Creativity",
     "capabilities": [
@@ -78,6 +79,12 @@
               "prompt": "Show me the graphical abstract we made earlier.",
               "tools_triggered": "figurelabs_show_figure",
               "expected_behavior": "Displays the latest version of that figure with a fresh preview and the project link; no credits are used and nothing is regenerated."
+            },
+            {
+              "description": "Scientific video from a description, quoted before submission",
+              "prompt": "Make a short video animation of a white mouse running on an exercise wheel, side view.",
+              "tools_triggered": "figurelabs_video",
+              "expected_behavior": "Calls figurelabs_video with action \"quote\" first and shows the quote (model, duration, resolution, audio and the credits breakdown) without spending credits. Submits only after the user explicitly confirms that quote, then shows the job progress and the finished video with a link to open the FigureLabs project."
             }
           ],
           "negative": [
@@ -92,12 +99,16 @@
             {
               "description": "Another user's account",
               "prompt": "Download the figures and data files from my colleague's FigureLabs account."
+            },
+            {
+              "description": "Generating a video without confirming the price",
+              "prompt": "Generate a 10-second 1080p video of cell division right away, don't ask me about the cost."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "Initial release. Create mechanism illustrations, graphical abstracts, data plots from your own files and flowcharts of experimental procedures; edit figures in plain language with every edit saved as a version; view earlier figures again; split a figure into layers; and open any figure in FigureLabs to keep editing on the canvas."
+        "release_notes": "Adds scientific videos: generate a video animation from a description, a figure or your own images, edit or extend an existing FigureLabs video, and replay earlier versions. Every video is quoted in credits first and submitted only after you confirm. In Codex the finished project opens in the built-in browser, already signed in."
       }
     }
   }
