@@ -56,6 +56,7 @@ def copy_plugin(dest: Path, cfg: dict, app_id: str | None) -> dict:
     # Update .mcp.json
     mcp_path = dest / ".mcp.json"
     mcp_data = read_json(mcp_path)
+    mcp_origin = cfg["mcp_url"].rsplit("/mcp", 1)[0]
     mcp_data["mcpServers"] = {
         cfg["name"]: {
             "type": "http",
@@ -64,6 +65,13 @@ def copy_plugin(dest: Path, cfg: dict, app_id: str | None) -> dict:
                 "com.openai": {
                     "auth": {
                         "type": "oauth",
+                        "authorizationUrl": f"{mcp_origin}/oauth/authorize",
+                        "tokenUrl": f"{mcp_origin}/oauth/token",
+                        "client": {
+                            "mode": "cimd",
+                        },
+                        "resource": cfg["mcp_url"],
+                        "baseScopes": ["figurelabs.mcp"],
                     }
                 }
             },
