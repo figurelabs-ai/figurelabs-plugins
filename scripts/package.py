@@ -27,6 +27,11 @@ ENV_DEFAULTS = {
         "marketplace_name": "figurelabs-marketplace",
         "marketplace_display": "FigureLabs",
         "claude_marketplace": "figurelabs",
+        # The OpenAI Plugins portal reads extensions["com.openai"].auth from an
+        # uploaded .mcp.json and replaces the OAuth settings it discovered from
+        # the server. Production keeps the bare URL so the reviewed MCP
+        # configuration stays untouched.
+        "openai_auth": False,
     },
     "staging": {
         "name": "figurelabs-staging",
@@ -35,6 +40,7 @@ ENV_DEFAULTS = {
         "marketplace_name": "figurelabs-staging-marketplace",
         "marketplace_display": "FigureLabs (Staging)",
         "claude_marketplace": "figurelabs-staging",
+        "openai_auth": True,
     },
 }
 
@@ -57,26 +63,23 @@ def copy_plugin(dest: Path, cfg: dict) -> dict:
     mcp_path = dest / ".mcp.json"
     mcp_data = read_json(mcp_path)
     mcp_origin = cfg["mcp_url"].rsplit("/mcp", 1)[0]
-    mcp_data["mcpServers"] = {
-        cfg["name"]: {
-            "type": "http",
-            "url": cfg["mcp_url"],
-            "extensions": {
-                "com.openai": {
-                    "auth": {
-                        "type": "oauth",
-                        "authorizationUrl": f"{mcp_origin}/oauth/authorize",
-                        "tokenUrl": f"{mcp_origin}/oauth/token",
-                        "client": {
-                            "mode": "cimd",
-                        },
-                        "resource": cfg["mcp_url"],
-                        "baseScopes": ["figurelabs.mcp"],
-                    }
+    server = {"type": "http", "url": cfg["mcp_url"]}
+    if cfg.get("openai_auth"):
+        server["extensions"] = {
+            "com.openai": {
+                "auth": {
+                    "type": "oauth",
+                    "authorizationUrl": f"{mcp_origin}/oauth/authorize",
+                    "tokenUrl": f"{mcp_origin}/oauth/token",
+                    "client": {
+                        "mode": "cimd",
+                    },
+                    "resource": cfg["mcp_url"],
+                    "baseScopes": ["figurelabs.mcp"],
                 }
-            },
+            }
         }
-    }
+    mcp_data["mcpServers"] = {cfg["name"]: server}
     write_json(mcp_path, mcp_data)
 
     # Update .codex-plugin/plugin.json
