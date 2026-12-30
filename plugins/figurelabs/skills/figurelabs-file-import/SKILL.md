@@ -5,7 +5,7 @@ description: Bring user files into FigureLabs before creating or editing a figur
 
 # Import files
 
-Use only this plugin's `figurelabs` MCP connection. Import only files the user has explicitly provided or named for this request. Do not search the user's computer or account for other files.
+Use only this plugin's FigureLabs MCP connection. Import only files the user has explicitly provided or named for this request. Do not search the user's computer or account for other files.
 
 ## Choose how
 

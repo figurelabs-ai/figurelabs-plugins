@@ -10,7 +10,7 @@
     {
       "name": "figurelabs",
       "source": "./plugins/figurelabs",
-      "description": "Design scientific figures and diagrams in FigureLabs: mechanism illustrations, graphical abstracts, data plots from your own files, and flowcharts, editable in a FigureLabs project and splittable into layers.",
+      "description": "Design scientific figures, diagrams and videos in FigureLabs: mechanism illustrations, graphical abstracts, data plots from your own files, flowcharts and scientific video animations, editable in a FigureLabs project and splittable into layers.",
       "category": "design",
       "homepage": "https://www.figurelabs.ai"
     }
