@@ -5,7 +5,7 @@ description: Split a figure into layers with FigureLabs. Use when the user wants
 
 # Split a figure into layers
 
-Use only this plugin's `figurelabs` MCP connection.
+Use only this plugin's FigureLabs MCP connection.
 
 `figurelabs_split_layers` works like Split Layers in the FigureLabs editor: it splits one image into a background and element layers (each a transparent PNG with its position) and reads the text in the image.
 

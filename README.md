@@ -50,17 +50,13 @@ Then install the plugin as above. Use either the GitHub source or the local one,
 
 ## Staging / QA packaging (single source of truth)
 
-Keep tracked manifests in `plugins/figurelabs/` pointing to production (`https://mcp.figurelabs.ai/mcp`). To build an installable staging bundle pointing to `https://mcp-staging.figurelabs.ai/mcp` with the exact same skills:
+Keep tracked manifests in `plugins/figurelabs/` pointing to production (`https://mcp.figurelabs.ai/mcp`). To build a shareable, account-independent staging bundle pointing to `https://mcp-staging.figurelabs.ai/mcp` with the exact same skills:
 
 ```sh
-# Direct staging MCP zip + local Codex/Claude marketplace
-python3 scripts/package.py --env staging --marketplace
-
-# Optional: include an OpenAI Apps SDK app ID (.app.json) to test card hosts in Codex Desktop
-python3 scripts/package.py --env staging --app-id <asdk_app_id>
+python3 scripts/package.py --env staging
 ```
 
-Upload `dist/figurelabs-staging.zip` (or `dist/figurelabs-staging-app.zip`) in Codex Desktop via **Plugins → Add → Upload plugin archive**, or add `./dist/figurelabs-staging-marketplace` as a local marketplace.
+This outputs `dist/figurelabs-staging-marketplace/` and `dist/figurelabs-staging-marketplace.zip` (no personal `.app.json` IDs hardcoded). Unpack the zip to a local folder and add that folder in Codex Desktop via **Plugins → Add → + Add plugin marketplace** (or `codex plugin marketplace add <folder>`), then install **FigureLabs (Staging)** and complete OAuth sign-in.
 
 ## Update
 

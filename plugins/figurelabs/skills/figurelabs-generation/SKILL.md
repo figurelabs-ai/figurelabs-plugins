@@ -5,7 +5,7 @@ description: Create scientific figures with FigureLabs. Use when the user asks f
 
 # Create a figure
 
-Use only this plugin's `figurelabs` MCP connection and follow each tool's live schema.
+Use only this plugin's FigureLabs MCP connection and follow each tool's live schema.
 
 ## Pick the tool
 

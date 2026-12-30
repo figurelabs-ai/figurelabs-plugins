@@ -5,7 +5,7 @@ description: Create, edit, extend or view scientific videos in FigureLabs using 
 
 # Create, edit or extend a scientific video
 
-Use only this plugin's `figurelabs` MCP connection and follow `figurelabs_video`'s live schema.
+Use only this plugin's FigureLabs MCP connection and follow `figurelabs_video`'s live schema.
 
 ## Quote before submitting
 

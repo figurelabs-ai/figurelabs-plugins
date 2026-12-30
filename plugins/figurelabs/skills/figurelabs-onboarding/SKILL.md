@@ -5,7 +5,7 @@ description: Introduce FigureLabs and confirm the connection when the user first
 
 # Start with FigureLabs
 
-Use only this plugin's `figurelabs` MCP connection.
+Use only this plugin's FigureLabs MCP connection.
 
 ## Connection
 
