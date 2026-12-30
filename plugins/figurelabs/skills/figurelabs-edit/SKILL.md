@@ -5,7 +5,7 @@ description: Change an existing FigureLabs figure. Use when the user asks to mod
 
 # Edit a figure
 
-Use only this plugin's `figurelabs` MCP connection.
+Use only this plugin's FigureLabs MCP connection.
 
 - Use `figurelabs_edit_figure`, not a new create call. An edit keeps the figure's history: it adds a new version and earlier versions stay.
 - Pick the target from the conversation: by default the figure most recently created or edited, otherwise the one the user names or describes. Pass its `source_id`. Pass `version_id` only when the user wants to edit a specific earlier version; omit it for the latest.
