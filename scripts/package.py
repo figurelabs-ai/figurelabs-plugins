@@ -60,6 +60,13 @@ def copy_plugin(dest: Path, cfg: dict, app_id: str | None) -> dict:
         cfg["name"]: {
             "type": "http",
             "url": cfg["mcp_url"],
+            "extensions": {
+                "com.openai": {
+                    "auth": {
+                        "type": "oauth",
+                    }
+                }
+            },
         }
     }
     write_json(mcp_path, mcp_data)

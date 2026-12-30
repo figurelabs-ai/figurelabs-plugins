@@ -2,7 +2,14 @@
   "mcpServers": {
     "figurelabs": {
       "type": "http",
-      "url": "https://mcp.figurelabs.ai/mcp"
+      "url": "https://mcp.figurelabs.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth"
+          }
+        }
+      }
     }
   }
 }
