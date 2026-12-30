@@ -73,6 +73,8 @@ This outputs `dist/figurelabs-staging-marketplace/` and `dist/figurelabs-staging
 
    This outputs `dist/figurelabs-production/` and `dist/figurelabs-production.zip`. Add `--marketplace` to also build a local production marketplace folder. `dist/` is not tracked; rebuild it for every release.
 
+   Keep `plugins/figurelabs/.mcp.json` to the bare server URL. The portal reads `extensions["com.openai"].auth` from an uploaded `.mcp.json` and replaces the OAuth settings it discovered from the server; only the staging package adds that block. Keep pricing and promotions out of the descriptions, which the portal flags during review.
+
 ## Update
 
 ```sh
